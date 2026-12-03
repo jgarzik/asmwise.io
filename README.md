@@ -2,7 +2,7 @@
 
 Official website for [**asmwise**](https://github.com/jgarzik/asmwise) — an experimental assembler for x86-64 and aarch64 with types, contracts, and static checks.
 
-Built with Vite, React 19, TypeScript, Tailwind CSS v4, and self-hosted fonts. Deployed via Cloudflare Pages GitHub integration (see [DEPLOY.md](DEPLOY.md)).
+Built with Vite, React 19, TypeScript, Tailwind CSS v4, and self-hosted fonts. Deployed by Cloudflare Workers Builds from this GitHub repository as an assets-only Worker (see [DEPLOY.md](DEPLOY.md)).
 
 ## Development
 

@@ -1,0 +1,14 @@
+// Cloudflare Workers Builds configuration (Workers & Pages → Create application →
+// import this GitHub repository). The site is an assets-only Worker: no Worker script,
+// just the Vite build output in dist/. Cloudflare runs `npm run build`, then
+// `npx wrangler deploy` on main and a preview upload for other branches and PRs.
+{
+  // Must match the Worker name in the Cloudflare dashboard, or Workers Builds fails.
+  "name": "asmwise-io",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./dist",
+    // One-page site: serve index.html for unknown paths instead of a bare 404.
+    "not_found_handling": "single-page-application",
+  },
+}
