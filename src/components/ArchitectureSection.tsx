@@ -15,10 +15,10 @@ export function ArchitectureSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="font-mono text-xs font-semibold tracking-widest text-[var(--accent-gold)] uppercase">
-            Massively Table-Driven Architecture
+            Table-Driven Architecture
           </p>
           <h2 className="mt-2 text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
-            Zero runtime dependencies. Pure C++23 &amp; declarative ISA tables.
+            C++23, declarative ISA tables, and LLVM MC for objects.
           </h2>
           <p className="mt-3 text-base text-[var(--ink-secondary)]">
             Built with C++23 (

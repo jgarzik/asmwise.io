@@ -25,28 +25,39 @@ export function HeroSection() {
           <div className="lg:col-span-7">
             <div className="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--border-accent)] bg-[var(--accent-gold-soft)] px-3.5 py-1.5 font-mono text-xs font-medium text-[var(--accent-gold)]">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>v0.5.0 · x86-64 &amp; aarch64 · GPL-3.0</span>
+              <span>v0.5.0 · experimental · x86-64 &amp; aarch64 · GPL-3.0</span>
             </div>
 
             <h1 className="text-4xl leading-[1.06] font-bold tracking-tight text-[var(--ink-primary)] sm:text-5xl lg:text-[3.5rem]">
               Every register is yours.{" "}
-              <span className="text-[var(--accent-gold)]">Every path is verified.</span>
+              <span className="text-[var(--accent-gold)]">Every path is checked.</span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
               <strong className="font-semibold text-[var(--ink-primary)]">asmwise</strong>{" "}
-              is a strongly typed, statically verified, zero-overhead native assembler for{" "}
+              is an assembler for{" "}
               <span className="font-mono text-[0.95em] text-[var(--ink-primary)]">
                 x86-64
               </span>{" "}
               and{" "}
               <span className="font-mono text-[0.95em] text-[var(--ink-primary)]">
                 aarch64
-              </span>
-              . Write the exact machine instructions you mean — while compile-time
-              verifiers eliminate stack corruption, register clobbers, flag bugs,
-              unchecked errors, resource leaks, and lock violations before a single byte
-              is emitted.
+              </span>{" "}
+              with types, contracts, and static checks. You write the exact instructions
+              you mean, and it checks each function, on every path, for common mistakes:
+              unbalanced stacks, callee-saved registers not restored, reads of clobbered
+              registers, unchecked errors, leaked resources, and lock misuse.
+            </p>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)]">
+              Early and experimental: the checks catch many bugs but are not a proof of
+              correctness.{" "}
+              <a
+                href={GITHUB_LINKS.limitations}
+                className="font-medium text-[var(--accent-gold)] underline underline-offset-2 hover:text-[var(--accent-gold-strong)]"
+              >
+                See the known limitations
+              </a>
+              .
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -76,7 +87,7 @@ export function HeroSection() {
                   className="h-4 w-4 text-[var(--accent-gold)]"
                   aria-hidden="true"
                 />
-                <span>Formal Spec</span>
+                <span>Specification</span>
               </a>
             </div>
 
@@ -111,7 +122,7 @@ export function HeroSection() {
                     aria-hidden="true"
                   />
                   <span className="truncate font-mono text-xs font-medium text-[var(--ink-secondary)]">
-                    asmwise --check --target=x86_64-linux-elf
+                    asmwise --check item_new.aw
                   </span>
                 </div>
                 <span className="rounded border border-[var(--accent-emerald)]/30 bg-[var(--accent-emerald-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-emerald-bright)]">

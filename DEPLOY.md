@@ -1,32 +1,34 @@
-# Publishing `asmwise.io` on Cloudflare Pages
+# Publishing `asmwise.io` on Cloudflare (Workers Builds)
 
-This repository deploys directly through **Cloudflare Pages GitHub integration** (**Workers & Pages → Create application → Pages → Connect to Git**). GitHub Actions runs static validation only (`npm run check`) with zero deployment secrets.
+The site is deployed by Cloudflare's GitHub integration for Workers: **Workers & Pages → Create application → import a repository**. Cloudflare builds every push itself; it runs as an assets-only Worker named `asmwise-io` that serves the Vite build output. GitHub Actions only runs static validation (`npm run check`) and holds no Cloudflare secrets.
 
 ---
 
-## Cloudflare Pages Setup (Create Application → GitHub)
+## How the build works
 
-1. **Connect the repository**
-   - In the Cloudflare Dashboard, open **Workers & Pages → Create application → Pages → Connect to Git**.
-   - Select the GitHub repository **`jgarzik/asmwise.io`**.
-2. **Configure build settings**
-   - **Production branch:** `main`
-   - **Framework preset:** `Vite` (or `None`)
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Root directory:** `/` (leave empty)
-   - **Node.js version:** Automatically selected from `.nvmrc` (`24`). You can also set `NODE_VERSION=24` in Cloudflare Pages build environment variables if desired.
-3. **Save and Deploy**
-   - Every push to `main` builds and publishes `dist/` automatically; pull requests receive automatic preview deployments.
-   - `public/_headers` is applied automatically by Cloudflare Pages to enforce security headers and CSP.
-4. **Attach custom domains (`asmwise.io` & `www.asmwise.io`)**
-   - Open the Pages project → **Custom domains → Set up a custom domain**.
-   - Add `asmwise.io` and `www.asmwise.io`. DNS records and TLS certificates are provisioned automatically when the zone is active on Cloudflare.
-5. **Add a `www` → apex 301 Redirect Rule**
-   - Open the `asmwise.io` zone → **Rules → Redirect Rules → Create rule** (or use the **"Redirect from WWW to root"** template):
-     - **When incoming requests match:** `Hostname` `equals` `www.asmwise.io`
-     - **Type:** Dynamic → `concat("https://asmwise.io", http.request.uri.path)`
-     - **Status code:** `301` · enable **Preserve query string**.
+- **Configuration:** [`wrangler.jsonc`](wrangler.jsonc) at the repository root. It sets the Worker `name` (must match the Worker name in the Cloudflare dashboard, or the build fails), the `compatibility_date`, and `assets.directory: "./dist"`. There is no Worker script (`main`), so every request is served from static assets.
+- **Build command** (Worker → Settings → Builds): `npm run build`.
+- **Production branch** `main`: deploy command `npx wrangler deploy`. Each push publishes to production.
+- **Other branches and pull requests:** Cloudflare uploads a preview build and reports it as the **"Workers Builds: asmwise-io"** check on the commit/PR.
+- **Node.js version:** pinned in `.nvmrc` (`24`).
+- **Headers:** `public/_headers` is copied into `dist/` and applied by Workers static assets (security headers, CSP, cache rules). Workers allow at most 100 header rules.
+- **Unknown paths:** `not_found_handling: "single-page-application"` serves `index.html` instead of a bare 404.
+
+## Custom domains (`asmwise.io` & `www.asmwise.io`)
+
+1. Open the Worker → **Settings → Domains & Routes → Add → Custom domain**.
+2. Add `asmwise.io` and `www.asmwise.io`. DNS records and certificates are created automatically when the zone is on Cloudflare.
+3. Optional `www` → apex 301: in the `asmwise.io` zone, **Rules → Redirect Rules → Create rule** (or the **"Redirect from WWW to root"** template):
+   - **When incoming requests match:** `Hostname` `equals` `www.asmwise.io`
+   - **Type:** Dynamic → `concat("https://asmwise.io", http.request.uri.path)`
+   - **Status code:** `301` · enable **Preserve query string**.
+
+## If a Workers Build fails
+
+Open the build log from the check's link on the PR. Common causes:
+
+- `wrangler.jsonc` `name` differs from the Worker name in the dashboard.
+- `npm run build` fails; reproduce locally with `npm ci && npm run check`.
 
 ---
 

@@ -1,5 +1,5 @@
 import { ShieldAlert, ShieldCheck } from "lucide-react";
-import { VERIFIERS } from "../data/content";
+import { GITHUB_LINKS, VERIFIERS } from "../data/content";
 
 export function VerifiersSection() {
   return (
@@ -13,15 +13,23 @@ export function VerifiersSection() {
             Static Verification Suite
           </p>
           <h2 className="mt-2 text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
-            Seven assembly-time verifiers. Zero runtime cost.
+            Seven assembly-time checks. No runtime cost.
           </h2>
           <p className="mt-3 text-base text-[var(--ink-secondary)]">
-            Every verifier runs by default over the control-flow graph of every function
-            and maps directly to traceable{" "}
+            Each check runs by default over the control-flow graph of every function and
+            corresponds to{" "}
             <code className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-sm text-[var(--ink-primary)]">
               r[aw.*]
             </code>{" "}
-            normative rules in the formal specification.
+            rules in the specification. Each one checks a specific model of the machine
+            state and has known gaps, listed per check in{" "}
+            <a
+              href={GITHUB_LINKS.limitations}
+              className="font-medium text-[var(--accent-gold)] underline underline-offset-2 hover:text-[var(--accent-gold-strong)]"
+            >
+              docs/LIMITATIONS.md
+            </a>
+            .
           </p>
         </div>
 
@@ -62,7 +70,7 @@ export function VerifiersSection() {
                 <span>Auditable Escape Hatches</span>
               </div>
               <h3 className="mt-3 text-lg font-bold text-[var(--ink-primary)]">
-                Full low-level authority whenever hardware demands it
+                Turn checks off where you need to
               </h3>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
                 Writing an interrupt trampoline, kernel context switch, or custom

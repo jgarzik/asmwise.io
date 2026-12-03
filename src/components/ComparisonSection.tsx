@@ -18,7 +18,7 @@ export function ComparisonSection() {
           <p className="mt-3 text-base text-[var(--ink-secondary)]">
             Traditional assemblers trust you blindly. Systems compilers optimize behind
             your back. <strong className="text-[var(--ink-primary)]">asmwise</strong>{" "}
-            gives you instruction-exact predictability backed by static guarantees.
+            emits exactly what you write and checks it against the contracts you declare.
           </p>
         </div>
 

@@ -1,7 +1,7 @@
 {
   "name": "asmwise",
   "short_name": "asmwise",
-  "description": "A strongly typed, statically verified, zero-overhead native assembler for x86-64 and aarch64.",
+  "description": "An experimental assembler for x86-64 and aarch64 with types, contracts, and static checks.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#090b0e",
