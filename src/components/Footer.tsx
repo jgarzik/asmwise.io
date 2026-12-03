@@ -35,7 +35,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="text-[var(--ink-secondary)] transition hover:text-[var(--ink-primary)]"
           >
-            Formal Spec
+            Specification
           </a>
           <a
             href={GITHUB_LINKS.userGuide}

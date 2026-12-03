@@ -62,19 +62,22 @@ export function CodeShowcase() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="font-mono text-xs font-semibold tracking-widest text-[var(--accent-gold)] uppercase">
-            Zero-Cost Abstractions
+            Real Examples
           </p>
           <h2 className="mt-2 text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
-            Human-readable assembly that proves its own invariants
+            Readable assembly with checked contracts
           </h2>
           <p className="mt-3 text-base text-[var(--ink-secondary)]">
             Types, register bindings, flag handles, ownership obligations, and lock
-            contracts vanish completely at assembly time. Inspect real{" "}
+            contracts exist only at assembly time. Below: real{" "}
             <code className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-sm text-[var(--ink-primary)]">
               .aw
             </code>{" "}
-            syntax, actual diagnostics from the verifier suite, and side-by-side legacy
-            translation.
+            code, diagnostics copied verbatim from{" "}
+            <code className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-sm text-[var(--ink-primary)]">
+              asmwise --check
+            </code>
+            , and legacy translation.
           </p>
         </div>
 
@@ -127,7 +130,7 @@ export function CodeShowcase() {
                 code={TASTE_CODE}
                 language="aw"
                 filename="item_new.aw"
-                badge="abi(sysv64) · verified"
+                badge="abi(sysv64) · passes --check"
                 badgeTone="emerald"
               />
             </div>
@@ -135,12 +138,11 @@ export function CodeShowcase() {
               <div className="surface-card rounded-xl p-5">
                 <div className="flex items-center gap-2 text-sm font-semibold text-[var(--ink-primary)]">
                   <Cpu className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" />
-                  <span>What asmwise verifies here</span>
+                  <span>What asmwise checks here</span>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                  Every instruction emitted is still yours — zero hidden spills, zero
-                  surprise rewrites — while the assembler proves these four contracts
-                  statically:
+                  The emitted instructions are exactly the ones written (no hidden spills,
+                  no rewrites). These four contracts are checked at assembly time:
                 </p>
                 <ul className="mt-4 space-y-3">
                   {TASTE_CALLOUTS.map((callout) => (
@@ -240,7 +242,7 @@ export function CodeShowcase() {
                   filename={
                     showFixed ? selectedDiag.fixedFilename : selectedDiag.brokenFilename
                   }
-                  badge={showFixed ? "verified" : selectedDiag.code}
+                  badge={showFixed ? "passes --check" : selectedDiag.code}
                   badgeTone={showFixed ? "emerald" : "crimson"}
                   highlightLine={
                     showFixed ? selectedDiag.fixedLine : selectedDiag.brokenLine
@@ -318,7 +320,7 @@ export function CodeShowcase() {
                 code={ASM2AW_TRANSLATED}
                 language="aw"
                 filename="sum_u64.aw (Typed asmwise)"
-                badge="After · Verified"
+                badge="After · hand-tightened"
                 badgeTone="emerald"
               />
             </div>
@@ -333,7 +335,10 @@ export function CodeShowcase() {
                 translates GAS (AT&amp;T, Intel, AArch64), NASM/YASM, MASM/ML64, and MSVC{" "}
                 <code className="font-mono text-xs">armasm64</code> at{" "}
                 <strong className="text-[var(--ink-primary)]">1.3–3.5M LOC/sec</strong>{" "}
-                with built-in macro preprocessing and zero LLVM dependency — or pass{" "}
+                with built-in macro preprocessing and no LLVM dependency. Its output
+                starts as <code className="font-mono text-xs">unchecked(all)</code>; add
+                types and remove <code className="font-mono text-xs">unchecked</code>{" "}
+                function by function to turn the checks on. Or pass{" "}
                 <code className="font-mono text-xs">.s/.S/.asm</code> directly to{" "}
                 <code className="font-mono text-xs">asmwise</code> in drop-in{" "}
                 <code className="font-mono text-xs">as</code> mode.

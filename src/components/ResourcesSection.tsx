@@ -13,15 +13,11 @@ export function ResourcesSection() {
               Build From Source
             </p>
             <h2 className="mt-2 text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
-              Up and verifying in seconds
+              A plain GNU Make build
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-              No CMake sprawl, no package-manager boilerplate. Just a clean GNU{" "}
-              <code className="font-mono text-sm text-[var(--ink-primary)]">
-                Makefile
-              </code>
-              , Clang 18+ or GCC 13+, LLVM 18+ dev libraries, and stdlib-only Python
-              3.12+.
+              Needs GNU Make, Clang 18+ or GCC 13+, LLVM 18+ dev libraries, and Python
+              3.12+ (standard library only).
             </p>
             <div className="mt-6 space-y-2.5">
               <div className="flex items-center gap-2.5 text-sm text-[var(--ink-secondary)]">
@@ -41,8 +37,8 @@ export function ResourcesSection() {
                   aria-hidden="true"
                 />
                 <span>
-                  <strong className="text-[var(--ink-primary)]">CI verified</strong> on
-                  Linux x86_64/arm64, macOS Intel/Apple Silicon, and Windows CLANG64
+                  <strong className="text-[var(--ink-primary)]">CI</strong> on Linux
+                  x86_64/arm64, macOS Intel/Apple Silicon, and Windows CLANG64
                 </span>
               </div>
             </div>

@@ -1,6 +1,6 @@
 # `asmwise.io`
 
-Official website for [**asmwise**](https://github.com/jgarzik/asmwise) — a strongly typed, statically verified, zero-overhead native assembler for x86-64 and aarch64.
+Official website for [**asmwise**](https://github.com/jgarzik/asmwise) — an experimental assembler for x86-64 and aarch64 with types, contracts, and static checks.
 
 Built with Vite, React 19, TypeScript, Tailwind CSS v4, and self-hosted fonts. Deployed via Cloudflare Pages GitHub integration (see [DEPLOY.md](DEPLOY.md)).
 
